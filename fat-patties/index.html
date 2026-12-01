@@ -509,6 +509,10 @@
     Call (607) 677-0024
   </a>
 
+  <button class="to-top" type="button" aria-label="Back to top" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 5.5l-7 7 1.9 1.9 3.8-3.8V19h2.6v-8.4l3.8 3.8 1.9-1.9z"/></svg>
+  </button>
+
   <script>
     (function () {
       var chrome = document.querySelector(".site-chrome");
@@ -539,6 +543,19 @@
         grid.classList.toggle("is-collapsed");
         label();
         if (!opening) document.getElementById("photos").scrollIntoView({ behavior: "smooth" });
+      });
+    })();
+    (function () {
+      var top = document.querySelector(".to-top");
+      if (!top) return;
+      top.hidden = false;
+      var onScroll = function () {
+        top.classList.toggle("is-visible", window.scrollY > window.innerHeight);
+      };
+      onScroll();
+      window.addEventListener("scroll", onScroll, { passive: true });
+      top.addEventListener("click", function () {
+        window.scrollTo({ top: 0, behavior: "smooth" });
       });
     })();
   </script>
