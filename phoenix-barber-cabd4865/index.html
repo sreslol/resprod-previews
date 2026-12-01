@@ -353,11 +353,32 @@
     <a class="btn btn-outline" href="tel:+16072051112">Call</a>
   </div>
 
+  <button type="button" class="back-to-top" aria-label="Back to top">
+    <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </button>
+
   <script>
     // Highlight today's row in the hours list.
     (function () {
       var row = document.querySelector('.hours-list [data-day="' + new Date().getDay() + '"]');
       if (row) row.classList.add('is-today');
+    })();
+
+    // Back-to-top: show after about one screen of scrolling.
+    (function () {
+      var btn = document.querySelector('.back-to-top');
+      if (!btn) return;
+      function toggle() {
+        btn.classList.toggle('is-visible', window.scrollY > window.innerHeight * 0.85);
+      }
+      window.addEventListener('scroll', toggle, { passive: true });
+      toggle();
+      btn.addEventListener('click', function () {
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+      });
     })();
   </script>
 </body>
