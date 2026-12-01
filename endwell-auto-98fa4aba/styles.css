@@ -374,3 +374,21 @@ p { margin: 0 0 1rem; }
   .service-cards { grid-template-columns: repeat(3, 1fr); }
   .svc-featured { grid-column: 1 / -1; }
 }
+
+/* Back-to-top button */
+.to-top {
+  position: fixed; right: 1rem; z-index: 190;
+  bottom: calc(5.75rem + env(safe-area-inset-bottom)); /* above the mobile call bar */
+  width: 3rem; height: 3rem; border-radius: 50%; border: 2px solid rgba(255,255,255,0.85);
+  display: grid; place-items: center; padding: 0; cursor: pointer;
+  background: var(--navy-deep); color: var(--white);
+  box-shadow: 0 6px 18px rgba(10,23,38,0.3);
+  opacity: 0; visibility: hidden; transform: translateY(0.5rem);
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s, background 0.15s ease;
+}
+.to-top svg { width: 1.4rem; height: 1.4rem; fill: currentColor; }
+.to-top.is-visible { opacity: 1; visibility: visible; transform: none; }
+.to-top:hover { background: var(--accent); }
+.to-top:focus-visible { outline: 3px solid var(--ph-bg); outline-offset: 3px; }
+@media (min-width: 900px) { .to-top { bottom: 1.5rem; right: 1.5rem; } }
+@media (prefers-reduced-motion: reduce) { .to-top { transition: none; } }
