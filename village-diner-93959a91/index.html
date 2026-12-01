@@ -324,6 +324,10 @@
 
   <a class="sticky-call" href="tel:+16072174134">Call (607) 217-4134</a>
 
+  <a class="back-to-top" href="#top" aria-label="Back to top">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 5.5 20 13.5 18.4 15 12 8.6 5.6 15 4 13.5z"/></svg>
+  </a>
+
   <script>
     (function () {
       var tabs = document.querySelectorAll(".menu-tab");
@@ -380,6 +384,27 @@
       if (initial === "menu-breakfast" || initial === "menu-lunch" || initial === "menu-desserts") {
         selectTab(initial);
       }
+    })();
+
+    (function () {
+      var btn = document.querySelector(".back-to-top");
+      if (!btn) return;
+
+      function sync() {
+        btn.classList.toggle("is-visible", window.scrollY > window.innerHeight * 0.9);
+      }
+
+      window.addEventListener("scroll", sync, { passive: true });
+      window.addEventListener("resize", sync);
+      btn.addEventListener("click", function (e) {
+        e.preventDefault();
+        var reduce = false;
+        try {
+          reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        } catch (err) {}
+        window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+      });
+      sync();
     })();
   </script>
 </body>

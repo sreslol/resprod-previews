@@ -795,6 +795,47 @@ a:hover {
   font-weight: 400;
 }
 
+/* Back to top — sits above the sticky call bar on small screens */
+.back-to-top {
+  position: fixed;
+  right: 1rem;
+  bottom: calc(52px + 0.85rem);
+  z-index: 31;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--red);
+  color: var(--cream);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.2s ease, visibility 0.2s ease, background 0.15s ease, transform 0.15s ease;
+}
+
+.back-to-top.is-visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.back-to-top:hover,
+.back-to-top:focus-visible {
+  background: #bc1b25;
+  color: var(--cream);
+  transform: translateY(-1px);
+}
+
+.back-to-top svg {
+  width: 22px;
+  height: 22px;
+  display: block;
+}
+
 /* Sticky mobile call bar */
 .sticky-call {
   position: fixed;
@@ -839,6 +880,10 @@ a:hover {
 
   .sticky-call {
     display: none;
+  }
+
+  .back-to-top {
+    bottom: 1.25rem;
   }
 
   .hero-stage {
@@ -1015,13 +1060,16 @@ a:hover {
   }
 
   .btn,
-  .gallery figure {
+  .gallery figure,
+  .back-to-top {
     transition: none;
   }
 
   .btn:hover,
   .btn:focus-visible,
-  .gallery figure:hover {
+  .gallery figure:hover,
+  .back-to-top:hover,
+  .back-to-top:focus-visible {
     transform: none;
   }
 }
