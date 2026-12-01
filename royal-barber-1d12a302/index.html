@@ -21,7 +21,7 @@
       .menu-toggle, .mobile-menu { display: none !important; }
     }
   </style>
-  <link rel="stylesheet" href="styles.css?v=11">
+  <link rel="stylesheet" href="styles.css?v=12">
 </head>
 <body id="top">
 
@@ -453,6 +453,14 @@
     <a class="btn btn-outline" href="https://www.google.com/maps/dir/?api=1&amp;destination=Royal+Barber+Shop,+205A+Main+St,+Johnson+City,+NY+13790" target="_blank" rel="noopener">Directions</a>
   </div>
 
+
+  <button type="button" class="back-to-top" id="back-to-top" aria-label="Back to top" hidden>
+    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 19 V5"></path>
+      <path d="M6 11 l6-6 6 6"></path>
+    </svg>
+  </button>
+
   <script>
     (function () {
       var row = document.querySelector('.hours-list [data-day="' + new Date().getDay() + '"]');
@@ -533,6 +541,22 @@
       if (desktop.addEventListener) desktop.addEventListener("change", onDesktopChange);
       else if (desktop.addListener) desktop.addListener(onDesktopChange);
       onDesktopChange();
+    })();
+
+    (function () {
+      var btn = document.getElementById("back-to-top");
+      if (!btn) return;
+      function sync() {
+        if (window.scrollY >= window.innerHeight) btn.removeAttribute("hidden");
+        else btn.setAttribute("hidden", "");
+      }
+      window.addEventListener("scroll", sync, { passive: true });
+      window.addEventListener("resize", sync);
+      sync();
+      btn.addEventListener("click", function () {
+        var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+      });
     })();
   </script>
 </body>

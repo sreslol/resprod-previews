@@ -473,6 +473,47 @@ address { font-style: normal; }
   .board-photo { grid-column: 3; grid-row: 1; }
 }
 
+
+/* Back to top: sits above the sticky action bar on phones, bottom-right on desktop. */
+.back-to-top {
+  position: fixed;
+  right: 0.9rem;
+  bottom: calc(var(--bar-h) + 0.75rem + env(safe-area-inset-bottom));
+  z-index: 55;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  background: var(--black);
+  color: var(--gold);
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+}
+.back-to-top[hidden] { display: none !important; }
+.back-to-top:hover {
+  background: var(--gold);
+  color: var(--black);
+}
+.back-to-top:focus-visible {
+  outline: 3px solid var(--gold-hi);
+  outline-offset: 3px;
+}
+.back-to-top svg { display: block; }
+
+@media (min-width: 900px) {
+  .back-to-top {
+    right: 1.25rem;
+    bottom: 1.25rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   * { transition: none !important; }
