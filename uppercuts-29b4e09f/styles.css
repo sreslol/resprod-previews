@@ -208,6 +208,12 @@ a{color:var(--red)}
 .mb-call{flex:0 0 34%;color:#fff;border:2px solid rgba(255,255,255,.5)}
 .mb-book{flex:1;background:var(--red);color:#fff}
 
+/* back to top */
+.to-top{position:fixed;right:14px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:45;width:48px;height:48px;border-radius:50%;border:2px solid #fff;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.3);opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .2s,transform .2s,visibility .2s}
+.to-top.show{opacity:1;visibility:visible;transform:none}
+.to-top:hover{background:var(--red-dark)}
+.to-top:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+
 @media (max-width:360px){.btn-sm{padding:8px 10px;font-size:14px}.brand-word{font-size:22px}}
 @media (min-width:640px){
   .facts-grid{grid-template-columns:repeat(4,1fr)}
@@ -225,6 +231,7 @@ a{color:var(--red)}
 @media (min-width:960px){
   body{padding-bottom:0}
   .mobile-bar{display:none}
+  .to-top{bottom:24px;right:24px}
   .header-inner{height:72px}
   .brand-word{font-size:30px}
   .nav{display:flex;gap:26px}
