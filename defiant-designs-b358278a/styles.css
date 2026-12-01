@@ -965,9 +965,50 @@ h3 {
   }
 }
 
+/* Back to top */
+
+.back-to-top {
+  position: fixed;
+  right: 1.1rem;
+  bottom: 1.1rem;
+  z-index: 40;
+  width: 2.75rem;
+  height: 2.75rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--charcoal);
+  color: var(--text);
+  text-decoration: none;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.2s ease, visibility 0.2s ease, background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.back-to-top.is-visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.back-to-top:hover,
+.back-to-top:focus-visible {
+  color: #fff;
+  background: var(--red);
+  border-color: var(--red-deep);
+}
+
+.back-to-top svg {
+  display: block;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .nav-toggle-bar,
   .nav-toggle-bar::before,
-  .nav-toggle-bar::after { transition: none; }
+  .nav-toggle-bar::after,
+  .back-to-top { transition: none; }
 }
