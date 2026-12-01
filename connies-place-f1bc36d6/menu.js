@@ -54,3 +54,22 @@
   if (desktop.addEventListener) desktop.addEventListener("change", onBreakpointChange);
   else desktop.addListener(onBreakpointChange);
 })();
+
+(function () {
+  var btn = document.querySelector(".back-to-top");
+  if (!btn) return;
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  function update() {
+    btn.classList.toggle("is-visible", window.scrollY > window.innerHeight * 0.9);
+  }
+
+  window.addEventListener("scroll", update, { passive: true });
+  window.addEventListener("resize", update);
+  update();
+
+  btn.addEventListener("click", function (event) {
+    event.preventDefault();
+    window.scrollTo({ top: 0, behavior: reduce.matches ? "auto" : "smooth" });
+  });
+})();
