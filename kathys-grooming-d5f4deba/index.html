@@ -10,7 +10,7 @@
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/fraunces-normal-600-latin.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="fonts/source-sans-3-normal-400-latin.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=1">
+  <link rel="stylesheet" href="styles.css?v=2">
 </head>
 <body id="top">
 
@@ -245,6 +245,26 @@
     </a>
     <a class="mb-dir" href="https://www.google.com/maps/dir/?api=1&amp;destination=95+Bevier+St,+Binghamton,+NY+13904" target="_blank" rel="noopener noreferrer">Directions</a>
   </nav>
+
+  <a href="#top" class="back-to-top" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 6.5 5 13.5h4v5h6v-5h4z"/></svg>
+  </a>
+  <script>
+    (function () {
+      var btn = document.querySelector(".back-to-top");
+      if (!btn) return;
+      var toggle = function () {
+        btn.classList.toggle("is-visible", window.scrollY > window.innerHeight);
+      };
+      window.addEventListener("scroll", toggle, { passive: true });
+      toggle();
+      btn.addEventListener("click", function (e) {
+        e.preventDefault();
+        var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+      });
+    })();
+  </script>
 
 </body>
 </html>
